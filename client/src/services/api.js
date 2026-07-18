@@ -1,7 +1,8 @@
-import axios from "axios";
+import { create } from "axios";
 
-const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+// Create an Axios instance using your working backend port
+const API = create({
+  baseURL: "http://localhost:3001/api",
 });
 
 // Fetch all blogs
