@@ -12,6 +12,6 @@ export const fetchBlogs = () => API.get("/blogs");
 export const fetchProjects = () => API.get("/projects");
 
 // Submit contact form
-export const submitContact = (data) => API.post("/contact", data);
+export const submitContact = (data) => API.post("/contacts", data);
 
 export default API;

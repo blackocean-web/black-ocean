@@ -1,47 +1,26 @@
-const Contact    = require("../models/Contact");
-const nodemailer = require("nodemailer");
+const Contact = require("../models/Contact");
 
-// POST /api/contacts
-const createContact = async (req, res, next) => {
+// @desc    Submit a new contact message
+// @route   POST /api/contacts
+// @access  Public
+const submitContact = async (req, res, next) => {
   try {
-    const { name, email, message } = req.body;
-    if (!name || !email || !message) {
-      res.status(400);
-      throw new Error("All fields are required");
-    }
+    const { name, email, subject, message } = req.body;
 
-    const contact = await Contact.create({ name, email, message });
-
-    // Send notification email
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+    const contact = await Contact.create({
+      name,
+      email,
+      subject,
+      message,
     });
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
-      to:   process.env.EMAIL_USER,
-      subject: `New enquiry from ${name}`,
-      html: `<h3>New contact form submission</h3>
-             <p><b>Name:</b> ${name}</p>
-             <p><b>Email:</b> ${email}</p>
-             <p><b>Message:</b> ${message}</p>`,
+    res.status(201).json({
+      success: true,
+      data: contact,
     });
-
-    res.status(201).json({ success: true, data: contact });
-  } catch (err) {
-    next(err);
+  } catch (error) {
+    next(error); // Passes any validation errors to your errorHandler middleware
   }
 };
 
-// GET /api/contacts
-const getContacts = async (req, res, next) => {
-  try {
-    const contacts = await Contact.find().sort({ createdAt: -1 });
-    res.json({ success: true, data: contacts });
-  } catch (err) {
-    next(err);
-  }
-};
-
-module.exports = { createContact, getContacts };
+module.exports = { submitContact };

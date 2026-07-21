@@ -43,16 +43,14 @@ export default function Navbar() {
         backdropFilter: (scrolled || open) ? "blur(20px)" : "none",
         borderBottom: (scrolled || open) ? "1px solid rgba(212, 214, 217, 0.93)" : "none",
       }}>
-        {/* Logo */}
+         {/* Logo */}
         <Link to="/" onClick={() => setOpen(false)}
           style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-          <div style={{ width: 34, height: 34, borderRadius: 8,
-            background: "linear-gradient(135deg,#0284c7,#0ea5e9)",
-            display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>🌊</div>
-          <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700,
-            fontSize: 19, color: "#f1f5f9" }}>
-            Black<span style={{ color: "#164D8C" }}>Ocean</span>
-          </span>
+          <img
+            src="/logo.png"
+            alt="Black Ocean"
+            style={{ height: 70, width: "auto", display: "block" }}
+          />
         </Link>
 
         {/* Desktop nav */}

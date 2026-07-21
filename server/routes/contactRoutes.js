@@ -1,7 +1,8 @@
 const express = require("express");
-const router  = express.Router();
-const { createContact, getContacts } = require("../controllers/contactController");
+const router = express.Router();
+const { submitContact } = require("../controllers/contactController");
 
-router.route("/").get(getContacts).post(createContact);
+// Maps to POST /api/contacts
+router.post("/", submitContact);
 
 module.exports = router;

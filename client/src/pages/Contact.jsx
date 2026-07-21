@@ -12,7 +12,8 @@ const contactInfo = [
 ];
 
 export default function Contact() {
-  const [form, setForm]     = useState({ name: "", email: "", message: "" });
+  // FIXED: Added "subject" to match backend Mongoose validation requirements
+  const [form, setForm]     = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
 
   const handleSubmit = async (e) => {
@@ -21,7 +22,8 @@ export default function Contact() {
     try {
       await submitContact(form);
       setStatus("success");
-      setForm({ name: "", email: "", message: "" });
+      // FIXED: Clears subject on successful form reset
+      setForm({ name: "", email: "", subject: "", message: "" });
     } catch {
       setStatus("error");
     }
@@ -96,7 +98,7 @@ export default function Contact() {
                 <input
                   id="name"
                   type="text"
-                  placeholder=" Your name"
+                  placeholder="Your name"
                   required
                   value={form.name}
                   onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
@@ -114,10 +116,29 @@ export default function Contact() {
                 <input
                   id="email"
                   type="email"
-                  placeholder=" Email"
+                  placeholder="Email"
                   required
                   value={form.email}
                   onChange={e => setForm(p => ({ ...p, email: e.target.value }))}
+                  className="w-full bg-white border border-transparent rounded-lg px-4 py-3
+                    text-[#12283F] text-sm placeholder:text-[#94A3B8]
+                    focus:outline-none focus:border-[#BD151B] focus:ring-1 focus:ring-[#BD151B]/50
+                    transition-colors"
+                />
+              </div>
+
+              {/* FIXED: Added Subject Input Field to map cleanly with your DB schema */}
+              <div>
+                <label htmlFor="subject" className="block text-xs font-semibold text-white/70 mb-2">
+                  Subject
+                </label>
+                <input
+                  id="subject"
+                  type="text"
+                  placeholder="What is this regarding?"
+                  required
+                  value={form.subject}
+                  onChange={e => setForm(p => ({ ...p, subject: e.target.value }))}
                   className="w-full bg-white border border-transparent rounded-lg px-4 py-3
                     text-[#12283F] text-sm placeholder:text-[#94A3B8]
                     focus:outline-none focus:border-[#BD151B] focus:ring-1 focus:ring-[#BD151B]/50
