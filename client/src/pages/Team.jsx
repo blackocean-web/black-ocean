@@ -53,16 +53,16 @@ export default function Team() {
                 <h3 className="font-display font-bold text-[#12283F] mb-1">{m.name}</h3>
                 <p className="text-ocean-500 text-xs font-bold tracking-wider uppercase mb-4">{m.role}</p>
                 <div className="flex items-center justify-center gap-3">
-                  <a href="#" aria-label={`${m.name} on LinkedIn`}
+                  <button type="button" aria-label={`${m.name} on LinkedIn`}
                     className="w-8 h-8 rounded-full bg-[#F5F8FA] border border-[#E5EAF0] flex items-center
                       justify-center text-[#5B6B78] hover:text-ocean-500 hover:border-ocean-500/30 transition-colors">
                     <FaLinkedin className="text-sm" />
-                  </a>
-                  <a href="#" aria-label={`${m.name} on GitHub`}
+                  </button>
+                  <button type="button" aria-label={`${m.name} on GitHub`}
                     className="w-8 h-8 rounded-full bg-[#F5F8FA] border border-[#E5EAF0] flex items-center
                       justify-center text-[#5B6B78] hover:text-[#12283F] hover:border-[#12283F]/20 transition-colors">
                     <FaGithub className="text-sm" />
-                  </a>
+                  </button>
                 </div>
               </motion.div>
             ))}

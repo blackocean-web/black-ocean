@@ -1,4 +1,3 @@
-import { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaReact, FaJava, FaNodeJs, FaAws, FaDocker } from "react-icons/fa";
@@ -54,7 +53,7 @@ export default function Home() {
             <span className="text-white">Modern Businesses</span>
           </h1>
 
-          <p className="text-[#ffff] text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-white text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
            We design and develop secure, scalable software solutions tailored to your business needs. From modern web applications to
             enterprise systems, our team delivers reliable technology that grows with your business.
           </p>
