@@ -43,18 +43,18 @@ export default function Navbar() {
         backdropFilter: (scrolled || open) ? "blur(20px)" : "none",
         borderBottom: (scrolled || open) ? "1px solid rgba(212, 214, 217, 0.93)" : "none",
       }}>
-         {/* Logo */}
+        {/* Logo */}
         <Link to="/" onClick={() => setOpen(false)}
           style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <img
             src="/logo.png"
             alt="Black Ocean"
-            style={{ height: 70, width: "auto", display: "block" }}
+            style={{ height: 34, width: "auto", display: "block" }}
           />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="navbar-links-desktop" style={{ display: "flex", gap: 4, alignItems: "center" }}>
+        <nav className="nav-links">
           {LINKS.map(({ label, to }) => (
             <NavLink key={label} to={to} style={({ isActive }) => ({
               padding: "8px 12px", borderRadius: 7, fontSize: 14, fontWeight: 500,
@@ -72,7 +72,7 @@ export default function Navbar() {
         {/* Mobile hamburger toggle */}
         <button
           type="button"
-          className="navbar-toggle"
+          className="nav-toggle"
           onClick={() => setOpen(o => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
