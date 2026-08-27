@@ -9,11 +9,13 @@ import Portfolio from "./pages/Portfolio";
 import Pricing   from "./pages/Pricing";
 import Blog      from "./pages/Blog";
 import Contact   from "./pages/Contact";
+import ServiceDetail from "./pages/ServiceDetail";
 function App() {
   return (
     <div>
       <Navbar />
       <Routes>
+       <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/"          element={<Home />} />
         <Route path="/services"  element={<Services />} />
         <Route path="/about"     element={<About />} />

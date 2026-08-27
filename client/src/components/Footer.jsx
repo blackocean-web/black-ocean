@@ -19,7 +19,7 @@ export default function Footer() {
           display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>🌊</div>
         <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700,
           fontSize: 19, color: "#d60909d5" }}>
-          the Black<span style={{ color: "#0ea5e9" }}>Ocean labs</span>
+          the Black<span style={{ color: "#eef0f1" }}>Ocean labs</span>
         </span>
       </Link>
       
@@ -60,19 +60,19 @@ export default function Footer() {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   background: "rgba(255,255,255,0.06)",
                   border: "1px solid rgba(255,255,255,0.12)",
-                  color: "#93AEB4",
+                  color: "#f6f9fa",
                   fontSize: 14,
                   transition: "all .2s ease",
                 }}
                 onMouseEnter={e => {
                   e.currentTarget.style.color = "#ffffff";
-                  e.currentTarget.style.background = "#00b3ea";
-                  e.currentTarget.style.borderColor = "#00b3ea";
+                  e.currentTarget.style.background = "#36454F";
+                  e.currentTarget.style.borderColor = "#151515";
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.color = "#93AEB4";
-                  e.currentTarget.style.background = "rgba(255,255,255,0.06)";
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
+                  e.currentTarget.style.color = "#36454F";
+                  e.currentTarget.style.background = "rgb(255, 254, 254)";
+                  e.currentTarget.style.borderColor = "rgba(12, 12, 12, 0.12)";
                 }}
               >
                 <Icon />

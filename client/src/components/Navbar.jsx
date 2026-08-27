@@ -39,9 +39,9 @@ export default function Navbar() {
     <>
       <header style={{
         ...navStyle,
-        background:  (scrolled || open) ? "rgb(250, 252, 255)" : "transparent",
+        background:  (scrolled || open) ? "rgb(255, 250, 250)" : "transparent",
         backdropFilter: (scrolled || open) ? "blur(20px)" : "none",
-        borderBottom: (scrolled || open) ? "1px solid rgba(212, 214, 217, 0.93)" : "none",
+        borderBottom: (scrolled || open) ? "1px solid rgba(212, 214, 217, 0.96)" : "none",
       }}>
         {/* Logo */}
         <Link to="/" onClick={() => setOpen(false)}
